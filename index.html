@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111116">
+  <title>Etido David — BI Developer & Data Product Builder</title>
+  <meta name="description" content="Etido David builds business intelligence systems, dashboards, data platforms, and workflow automations that turn complex operations into clear decisions.">
+  <meta property="og:title" content="Etido David — BI Developer & Data Product Builder">
+  <meta property="og:description" content="Business intelligence, data products, reporting automation, and privacy-safe case studies by the builder behind Tidobytes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:alt" content="Etido David — BI Developer and Data Product Builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Etido David — BI Developer & Data Product Builder">
+  <meta name="twitter:description" content="I turn operational noise into decision systems.">
+  <meta name="twitter:image" content="assets/og.png">
+  <link rel="icon" href="assets/tidobytes-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const initialTheme = localStorage.getItem('tidobytes-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = initialTheme;
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      --ink: #111116;
+      --paper: #f5f3ee;
+      --paper-2: #ece9e2;
+      --surface: #fff;
+      --surface-soft: rgba(245,243,238,.78);
+      --hero: #111116;
+      --hero-ink: #fff;
+      --hero-muted: #b8b5bd;
+      --nav-surface: rgba(255,255,255,.94);
+      --nav-ink: #111116;
+      --grain: rgba(17,17,22,.28);
+      --orange: #ff721f;
+      --amber: #ffb340;
+      --lime: #d7ef45;
+      --muted: #68666f;
+      --line: rgba(17,17,22,.14);
+      --radius: 22px;
+      --shadow: 0 24px 64px rgba(17,17,22,.12);
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --ink: #f5f3ee;
+      --paper: #0c0c10;
+      --paper-2: #141419;
+      --surface: #1a1a20;
+      --surface-soft: rgba(29,29,35,.82);
+      --hero: #08080b;
+      --hero-ink: #fff;
+      --hero-muted: #bbb8c2;
+      --nav-surface: rgba(26,26,32,.94);
+      --nav-ink: #f5f3ee;
+      --grain: rgba(255,255,255,.22);
+      --muted: #aaa7b2;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 24px 70px rgba(0,0,0,.4);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.55; transition: background-color .35s ease, color .35s ease; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .22; background-image: radial-gradient(var(--grain) .55px, transparent .55px); background-size: 5px 5px; z-index: -1; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .nav { position: fixed; top: 22px; left: 0; right: 0; z-index: 30; pointer-events: none; }
+    .nav-inner { pointer-events: auto; width: min(840px, calc(100% - 152px)); height: 58px; margin-inline: auto; padding: 7px 9px 7px 14px; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; white-space: nowrap; color: var(--nav-ink); background: var(--nav-surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); backdrop-filter: blur(18px) saturate(145%); transition: width 1s cubic-bezier(.4,0,.2,1), height 1s cubic-bezier(.4,0,.2,1), padding 1s cubic-bezier(.4,0,.2,1), border-radius .5s ease, background-color .35s ease; }
+    .nav-inner.collapsed { width: 58px; height: 58px; padding: 7px; border-radius: 17px; }
+    .brand { flex: 0 0 188px; width: 188px; height: 42px; display: flex; align-items: center; position: relative; overflow: hidden; transition: width 1s cubic-bezier(.4,0,.2,1), flex-basis 1s cubic-bezier(.4,0,.2,1); }
+    .brand-wordmark { width: 180px; height: 42px; object-fit: contain; object-position: left center; transition: opacity .3s ease, transform .8s cubic-bezier(.4,0,.2,1); }
+    .brand-wordmark.dark-logo { display: none; }
+    [data-theme="dark"] .brand-wordmark.light-logo { display: none; }
+    [data-theme="dark"] .brand-wordmark.dark-logo { display: block; }
+    .brand-icon { position: absolute; inset: 0 auto 0 0; width: 42px; height: 42px; object-fit: contain; opacity: 0; transform: scale(.82); transition: opacity .3s ease .45s, transform .5s ease .4s; }
+    .collapsed .brand { width: 42px; flex-basis: 42px; }
+    .collapsed .brand-wordmark { opacity: 0; transform: translateX(-18px); }
+    .collapsed .brand-icon { opacity: 1; transform: scale(1); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--nav-ink); font-size: .9rem; transition: opacity .25s ease; }
+    .collapsed .nav-links { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .nav-cta { padding: 10px 17px; background: var(--amber); color: #111116; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); }
+    .theme-toggle { position: fixed; top: 25px; right: 24px; z-index: 35; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--nav-surface); color: var(--nav-ink); box-shadow: var(--shadow); cursor: pointer; backdrop-filter: blur(18px); transition: transform .2s ease, background-color .35s ease, color .35s ease; }
+    .theme-toggle:hover { transform: translateY(-2px) rotate(7deg); }
+    .theme-toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .moon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    .hero { background: var(--hero); color: var(--hero-ink); min-height: 760px; display: grid; align-items: center; overflow: hidden; position: relative; }
+    .hero::after { content: ""; position: absolute; width: 620px; height: 620px; border: 1px solid rgba(255,179,64,.28); border-radius: 50%; right: -180px; top: -170px; box-shadow: 0 0 0 80px rgba(255,179,64,.035), 0 0 0 160px rgba(255,179,64,.025); }
+    .hero-grid { display: grid; grid-template-columns: 1.28fr .72fr; gap: clamp(42px, 8vw, 110px); align-items: end; padding: 132px 0 86px; position: relative; z-index: 1; }
+    .kicker { display: flex; align-items: center; gap: 11px; color: var(--amber); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .kicker::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; margin: 0; line-height: 1.04; }
+    h1 { font-size: clamp(3.2rem, 7.3vw, 6.9rem); max-width: 880px; margin: 24px 0 28px; }
+    h1 .accent { color: var(--amber); }
+    .hero-copy { color: var(--hero-muted); font-size: clamp(1.05rem, 1.6vw, 1.23rem); max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button { padding: 14px 21px; border: 1px solid rgba(255,255,255,.22); }
+    .button.primary { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 14px 32px rgba(255,114,31,.25); }
+    .hero-note { border-left: 1px solid rgba(255,255,255,.22); padding-left: 28px; color: #a6a3aa; }
+    .hero-note strong { display: block; font: 700 1.25rem/1.3 Manrope, sans-serif; color: #fff; margin-bottom: 12px; }
+    .hero-note p { margin: 0 0 28px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; font-size: .85rem; color: #e9e7e9; }
+    .availability i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 6px rgba(215,239,69,.09); }
+    .proof { margin-top: -34px; position: relative; z-index: 2; }
+    .proof-grid { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; }
+    .metric { padding: 27px 30px; border-right: 1px solid var(--line); }
+    .metric:last-child { border: 0; }
+    .metric strong { display: block; font: 800 clamp(1.6rem, 3vw, 2.35rem)/1 Manrope, sans-serif; color: var(--orange); }
+    .metric span { display: block; margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    section { padding: clamp(78px, 10vw, 132px) 0; }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: end; margin-bottom: 50px; }
+    h2 { font-size: clamp(2.25rem, 4.8vw, 4.3rem); }
+    .section-intro { max-width: 640px; color: var(--muted); font-size: 1.05rem; }
+    .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .capability { padding: 34px 28px 30px 0; border-bottom: 1px solid var(--line); }
+    .capability:not(:nth-child(3n)) { border-right: 1px solid var(--line); margin-right: 28px; }
+    .capability .num { font: 700 .77rem Manrope, sans-serif; color: var(--orange); letter-spacing: .1em; }
+    .capability h3 { font-size: 1.25rem; letter-spacing: -.025em; margin: 17px 0 11px; }
+    .capability p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .work { background: var(--paper-2); }
+    .cases { display: grid; gap: 22px; }
+    .case { display: grid; grid-template-columns: .82fr 1.18fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .case-visual { min-height: 330px; background: #111116; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; position: relative; overflow: hidden; }
+    .case-visual.orange { background: linear-gradient(145deg, #ff721f, #ffad38); color: #111116; }
+    .case-visual.green { background: linear-gradient(145deg, #172d28, #295c4d); }
+    .case-visual::after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid currentColor; opacity: .13; border-radius: 50%; right: -58px; bottom: -80px; box-shadow: 0 0 0 45px rgba(255,255,255,.04); }
+    .case-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+    .visual-number { font: 800 clamp(3.5rem, 7vw, 6rem)/.9 Manrope, sans-serif; letter-spacing: -.07em; position: relative; z-index: 1; }
+    .visual-number small { display: block; font-size: .9rem; letter-spacing: 0; margin-top: 16px; opacity: .72; }
+    .case-body { padding: clamp(30px, 5vw, 58px); }
+    .case-body h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); margin-bottom: 20px; }
+    .case-body > p { color: var(--muted); margin: 0 0 26px; }
+    .case-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .case-detail strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 7px; }
+    .case-detail span { color: var(--muted); font-size: .9rem; }
+    .privacy { display: flex; gap: 15px; align-items: flex-start; margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--surface-soft); color: var(--muted); font-size: .86rem; }
+    .privacy b { color: var(--ink); }
+    .privacy-mark { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: #111116; color: var(--lime); display: grid; place-items: center; font-weight: 800; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(45px, 9vw, 120px); align-items: start; }
+    .about-card { background: #111116; color: #fff; border-radius: var(--radius); padding: clamp(34px, 6vw, 62px); position: sticky; top: 108px; }
+    .about-card .initials { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, var(--orange), var(--amber)); color: #111116; font: 800 1.25rem Manrope, sans-serif; }
+    .about-card h2 { margin: 36px 0 22px; font-size: clamp(2rem, 4vw, 3.6rem); }
+    .about-card p { color: #aaa7ae; }
+    .about-copy h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); margin-bottom: 26px; }
+    .about-copy > p { color: var(--muted); font-size: 1.03rem; }
+    .timeline { margin-top: 36px; }
+    .timeline-item { display: grid; grid-template-columns: 118px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .timeline-item time { color: var(--orange); font-weight: 700; font-size: .82rem; }
+    .timeline-item strong { display: block; margin-bottom: 5px; }
+    .timeline-item span { color: var(--muted); font-size: .92rem; }
+    .contact { padding-top: 0; }
+    .contact-card { border-radius: 28px; background: var(--orange); color: #111116; padding: clamp(42px, 8vw, 88px); display: grid; grid-template-columns: 1.3fr .7fr; gap: 45px; align-items: end; }
+    .contact-card h2 { max-width: 740px; }
+    .contact-card p { font-size: 1.04rem; max-width: 600px; }
+    .contact-actions { display: grid; gap: 11px; }
+    .contact-actions .button { background: #111116; color: #fff; border-color: #111116; }
+    .contact-actions .button.secondary { background: transparent; color: #111116; border-color: rgba(17,17,22,.4); }
+    footer { padding: 30px 0 45px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .85rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .nav-inner { width: min(460px, calc(100% - 94px)); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid, .section-head, .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero-grid { padding: 76px 0 92px; }
+      .hero-note { border-left: 0; border-top: 1px solid rgba(255,255,255,.2); padding: 26px 0 0; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .capabilities { grid-template-columns: 1fr 1fr; }
+      .capability:not(:nth-child(3n)) { border-right: 0; margin-right: 0; }
+      .capability:nth-child(odd) { border-right: 1px solid var(--line); margin-right: 24px; }
+      .case { grid-template-columns: 1fr; }
+      .case-visual { min-height: 250px; }
+      .about-card { position: static; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .nav { top: 14px; }
+      .nav-inner { width: calc(100% - 88px); height: 54px; }
+      .nav-inner.collapsed { width: 54px; height: 54px; padding: 6px; }
+      .theme-toggle { top: 15px; right: 13px; width: 50px; height: 50px; }
+      .brand { flex-basis: 154px; width: 154px; }
+      .brand-wordmark { width: 150px; }
+      .nav-inner { gap: 10px; }
+      .nav-cta { padding: 9px 13px; font-size: .82rem; }
+      h1 { font-size: clamp(3rem, 15vw, 4.8rem); }
+      .proof { margin-top: -24px; }
+      .metric { padding: 22px 18px; }
+      .capabilities { grid-template-columns: 1fr; }
+      .capability:nth-child(odd) { border-right: 0; margin-right: 0; }
+      .case-detail { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 7px; }
+      .footer-inner { flex-direction: column; }
+      .contact-card { padding-inline: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner" id="navShell">
+      <a class="brand" href="#top" aria-label="Tidobytes home">
+        <img class="brand-wordmark light-logo" src="assets/tidobytes-wordmark-light.png" alt="Tidobytes">
+        <img class="brand-wordmark dark-logo" src="assets/tidobytes-wordmark-dark.png" alt="Tidobytes">
+        <img class="brand-icon" src="assets/tidobytes-icon.png" alt="" aria-hidden="true">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#expertise">Expertise</a>
+        <a href="#work">Case studies</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="mailto:etidodavid@gmail.com">Say hello ↗</a>
+      </nav>
+    </div>
+  </header>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.6 8.6 0 1 0 20.2 15.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Etido David · BI Developer</div>
+          <h1>I turn operational noise into <span class="accent">decision systems.</span></h1>
+          <p class="hero-copy">I design and build business intelligence products, reporting workflows, and custom data platforms that help teams see clearly, move faster, and work with confidence.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">See selected work ↓</a>
+            <a class="button" href="mailto:etidodavid@gmail.com">etidodavid@gmail.com ↗</a>
+          </div>
+        </div>
+        <aside class="hero-note">
+          <strong>Business context first. Technology in service of the decision.</strong>
+          <p>From messy spreadsheets to role-based operational tools, I build the layer between raw information and action.</p>
+          <span class="availability"><i></i> Open to high-impact BI and data product opportunities</span>
+        </aside>
+      </div>
+    </section>
+
+    <div class="proof wrap" aria-label="Portfolio highlights">
+      <div class="proof-grid reveal">
+        <div class="metric"><strong>10+</strong><span>custom solutions delivered</span></div>
+        <div class="metric"><strong>1M+</strong><span>records handled across platforms</span></div>
+        <div class="metric"><strong>5</strong><span>cities supported in one operation</span></div>
+        <div class="metric"><strong>End-to-end</strong><span>discovery, logic, interface, and delivery</span></div>
+      </div>
+    </div>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">What I build</div><h2>BI that goes beyond the dashboard.</h2></div>
+          <p class="section-intro">A good dashboard is only one part of the job. I connect data, workflow, interface design, and stakeholder needs so the result becomes part of how a team actually operates.</p>
+        </div>
+        <div class="capabilities">
+          <article class="capability reveal"><span class="num">01</span><h3>Business Intelligence</h3><p>Decision-focused dashboards, KPI frameworks, executive reporting, and analytical views built around real questions.</p></article>
+          <article class="capability reveal"><span class="num">02</span><h3>Data Product Development</h3><p>Purpose-built internal tools and platforms for searching, managing, validating, and acting on operational data.</p></article>
+          <article class="capability reveal"><span class="num">03</span><h3>Reporting Automation</h3><p>Repeatable reporting systems that reduce manual handling, improve consistency, and return time to the team.</p></article>
+          <article class="capability reveal"><span class="num">04</span><h3>Data Modelling</h3><p>Clean structures, meaningful measures, and transformation logic that make complex information trustworthy and usable.</p></article>
+          <article class="capability reveal"><span class="num">05</span><h3>Workflow Design</h3><p>Role-aware interfaces, approvals, filters, and status systems designed for the people doing the work.</p></article>
+          <article class="capability reveal"><span class="num">06</span><h3>Insight Communication</h3><p>Clear narratives and visual hierarchy that help leaders understand what changed, why it matters, and what to do next.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Selected work</div><h2>Proof, without exposing the data.</h2></div>
+          <p class="section-intro">These summaries preserve the business problem, technical judgment, and measurable scale while withholding client-identifying information, source records, credentials, internal URLs, and sensitive screenshots.</p>
+        </div>
+        <div class="cases">
+          <article class="case reveal">
+            <div class="case-visual orange"><span class="case-label">Operations intelligence</span><div class="visual-number">1,000+<small>records coordinated across five cities</small></div></div>
+            <div class="case-body">
+              <h3>Multi-location clearance operations console</h3>
+              <p>A fragmented, time-sensitive clearance process needed one reliable operational view. I built a role-based console to track collection, returns, exceptions, and completion status across multiple locations.</p>
+              <div class="case-detail"><div><strong>My approach</strong><span>Process mapping, spreadsheet-backed data model, access controls, real-time filtering, status automation.</span></div><div><strong>Business value</strong><span>A shared source of truth, faster exception handling, and clearer coordination across locations.</span></div></div>
+              <div class="privacy"><span class="privacy-mark">✓</span><span><b>Privacy-safe presentation:</b> organization name, personal records, exact operational fields, screenshots, and access details are intentionally withheld.</span></div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-visual"><span class="case-label">Data platform</span><div class="visual-number">1M+<small>records made searchable and usable</small></div></div>
+            <div class="case-body">
+              <h3>Large dataset exploration platform</h3>
+              <p>When a dataset outgrew everyday spreadsheet limits, I designed a focused interface for browsing, filtering, controlling visible columns, and exporting only what users needed.</p>
+              <div class="case-detail"><div><strong>My approach</strong><span>Chunked data handling, search and filter logic, column controls, export workflows, usability-first interface.</span></div><div><strong>Business value</strong><span>Teams could work with high-volume information without wrestling with the entire dataset at once.</span></div></div>
+              <div class="privacy"><span class="privacy-mark">✓</span><span><b>Privacy-safe presentation:</b> the underlying dataset, schemas, real values, and client context are not published.</span></div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-visual green"><span class="case-label">Growth intelligence</span><div class="visual-number">One view<small>from campaign activity to operational insight</small></div></div>
+            <div class="case-body">
+              <h3>Growth and engagement reporting system</h3>
+              <p>I brought campaign, event, referral, and audience activity into a clearer reporting rhythm—helping stakeholders move from scattered updates to a more coherent view of performance and next actions.</p>
+              <div class="case-detail"><div><strong>My approach</strong><span>KPI definition, reporting structure, audience logic, quality checks, stakeholder-ready narratives.</span></div><div><strong>Business value</strong><span>More consistent reporting, better visibility into activity, and sharper conversations about growth priorities.</span></div></div>
+              <div class="privacy"><span class="privacy-mark">✓</span><span><b>Privacy-safe presentation:</b> campaign content, audience data, internal performance figures, and employer-owned systems remain confidential.</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <aside class="about-card reveal">
+          <div class="initials">ED</div>
+          <h2>The builder behind Tidobytes.</h2>
+          <p>I care about systems that are useful after the presentation ends—tools people can trust, understand, and return to every day.</p>
+        </aside>
+        <div class="about-copy reveal">
+          <div class="kicker">About Etido</div>
+          <h3>I combine analytical thinking, product instincts, and frontline empathy.</h3>
+          <p>My path through customer experience, growth marketing, and business intelligence gives me an unusually complete view of the work. I can listen for the real operational problem, define the decision that matters, structure the data, and build the interface that makes the answer usable.</p>
+          <p>That range is the point: I do not treat BI as chart production. I treat it as the design of better decisions.</p>
+          <div class="timeline">
+            <div class="timeline-item"><time>Foundation</time><div><strong>BSc Economics · Second Class Upper Honours</strong><span>Training in analytical reasoning, incentives, markets, and evidence-based interpretation.</span></div></div>
+            <div class="timeline-item"><time>People</time><div><strong>Customer experience and quality</strong><span>Frontline service, multi-channel support, and detailed quality audits shaped a user-first approach.</span></div></div>
+            <div class="timeline-item"><time>Growth</time><div><strong>Integrated marketing and lifecycle work</strong><span>Campaigns, events, referrals, and engagement programmes built commercial and stakeholder context.</span></div></div>
+            <div class="timeline-item"><time>Build</time><div><strong>BI development and data products</strong><span>Custom dashboards, operational tools, reporting systems, and automation through Tidobytes.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-card reveal">
+        <div><div class="kicker" style="color:#111116">Let’s talk</div><h2>Have a data problem worth solving?</h2><p>If you are hiring for BI, building an internal data product, or trying to turn an operational process into something clearer, I would like to hear about it.</p></div>
+        <div class="contact-actions"><a class="button" href="mailto:etidodavid@gmail.com?subject=Let%27s%20build%20something">Email Etido ↗</a><a class="button secondary" href="https://www.linkedin.com/in/umohetido/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Etido David · Tidobytes</span><span>Built with intention. Shared with discretion.</span></div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('tidobytes-theme'); } catch (_) {}
+    const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#f5f3ee');
+    }
+    setTheme(savedTheme || preferredTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('tidobytes-theme', next); } catch (_) {}
+    });
+
+    const navShell = document.getElementById('navShell');
+    function updateNavigation() { navShell.classList.toggle('collapsed', window.scrollY > 88); }
+    updateNavigation();
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    else {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
