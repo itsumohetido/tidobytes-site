@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c94f12">
+  <meta name="theme-color" content="#d85b1a">
   <title>Tidobytes | BI Developer & Data Product Builder</title>
   <meta name="description" content="Tidobytes builds business intelligence systems, dashboards, data platforms, and workflow automations that turn complex operations into clear decisions.">
   <meta property="og:title" content="Tidobytes | BI Developer & Data Product Builder">
@@ -32,7 +32,7 @@
       --paper-2: #ece9e2;
       --surface: #fff;
       --surface-soft: rgba(245,243,238,.78);
-      --hero: #c94f12;
+      --hero: #d85b1a;
       --hero-ink: #111116;
       --hero-muted: #3b281d;
       --hero-accent: #fff;
@@ -445,7 +445,7 @@
       const isDark = theme === 'dark';
       themeToggle.setAttribute('aria-pressed', String(isDark));
       themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#c94f12');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#d85b1a');
     }
     setTheme(savedTheme || preferredTheme);
     themeToggle.addEventListener('click', () => {
