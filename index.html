@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111116">
+  <meta name="theme-color" content="#c94f12">
   <title>Tidobytes | BI Developer & Data Product Builder</title>
   <meta name="description" content="Tidobytes builds business intelligence systems, dashboards, data platforms, and workflow automations that turn complex operations into clear decisions.">
   <meta property="og:title" content="Tidobytes | BI Developer & Data Product Builder">
@@ -32,13 +32,24 @@
       --paper-2: #ece9e2;
       --surface: #fff;
       --surface-soft: rgba(245,243,238,.78);
-      --hero: #111116;
-      --hero-ink: #fff;
-      --hero-muted: #b8b5bd;
+      --hero: #c94f12;
+      --hero-ink: #111116;
+      --hero-muted: #3b281d;
+      --hero-accent: #fff;
+      --hero-accent-shadow: 0 1px 2px rgba(17,17,22,.34);
+      --hero-border: rgba(17,17,22,.3);
+      --hero-ring: rgba(255,255,255,.42);
+      --hero-ring-soft-1: rgba(255,255,255,.07);
+      --hero-ring-soft-2: rgba(255,255,255,.045);
+      --hero-primary: #111116;
+      --hero-primary-ink: #fff;
+      --hero-primary-shadow: rgba(17,17,22,.22);
+      --nav-cta-bg: #111116;
+      --nav-cta-ink: #fff;
       --nav-surface: rgba(255,255,255,.94);
       --nav-ink: #111116;
       --grain: rgba(17,17,22,.28);
-      --orange: #ff721f;
+      --orange: #c94f12;
       --amber: #ffb340;
       --lime: #d7ef45;
       --muted: #68666f;
@@ -56,8 +67,20 @@
       --hero: #08080b;
       --hero-ink: #fff;
       --hero-muted: #bbb8c2;
+      --hero-accent: #ffb340;
+      --hero-accent-shadow: none;
+      --hero-border: rgba(255,255,255,.22);
+      --hero-ring: rgba(255,179,64,.28);
+      --hero-ring-soft-1: rgba(255,179,64,.035);
+      --hero-ring-soft-2: rgba(255,179,64,.025);
+      --hero-primary: #ff721f;
+      --hero-primary-ink: #fff;
+      --hero-primary-shadow: rgba(255,114,31,.25);
+      --nav-cta-bg: #ffb340;
+      --nav-cta-ink: #111116;
       --nav-surface: rgba(26,26,32,.94);
       --nav-ink: #f5f3ee;
+      --orange: #ff721f;
       --grain: rgba(255,255,255,.22);
       --muted: #aaa7b2;
       --line: rgba(255,255,255,.14);
@@ -88,7 +111,7 @@
     .collapsed .nav-links { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
     .nav-links a:hover { color: var(--amber); }
     .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-    .nav-cta { padding: 10px 17px; background: var(--amber); color: #111116; }
+    .nav-cta { padding: 10px 17px; background: var(--nav-cta-bg); color: var(--nav-cta-ink); }
     .nav-cta:hover, .button:hover { transform: translateY(-2px); }
     .theme-toggle { position: fixed; top: 25px; right: 24px; z-index: 35; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--nav-surface); color: var(--nav-ink); box-shadow: var(--shadow); cursor: pointer; backdrop-filter: blur(18px); transition: transform .2s ease, background-color .35s ease, color .35s ease; }
     .theme-toggle:hover { transform: translateY(-2px) rotate(7deg); }
@@ -96,22 +119,25 @@
     .theme-toggle .sun { display: none; }
     [data-theme="dark"] .theme-toggle .moon { display: none; }
     [data-theme="dark"] .theme-toggle .sun { display: block; }
-    .hero { background: var(--hero); color: var(--hero-ink); min-height: 760px; display: grid; align-items: center; overflow: hidden; position: relative; }
-    .hero::after { content: ""; position: absolute; width: 620px; height: 620px; border: 1px solid rgba(255,179,64,.28); border-radius: 50%; right: -180px; top: -170px; box-shadow: 0 0 0 80px rgba(255,179,64,.035), 0 0 0 160px rgba(255,179,64,.025); }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+    .hero { background: var(--hero); color: var(--hero-ink); min-height: 760px; display: grid; align-items: center; overflow: hidden; position: relative; transition: background-color .45s ease, color .45s ease; }
+    .hero::after { content: ""; position: absolute; width: 620px; height: 620px; border: 1px solid var(--hero-ring); border-radius: 50%; right: -180px; top: -170px; box-shadow: 0 0 0 80px var(--hero-ring-soft-1), 0 0 0 160px var(--hero-ring-soft-2); transition: border-color .45s ease, box-shadow .45s ease; }
     .hero-grid { display: grid; grid-template-columns: 1.28fr .72fr; gap: clamp(42px, 8vw, 110px); align-items: end; padding: 132px 0 86px; position: relative; z-index: 1; }
     .kicker { display: flex; align-items: center; gap: 11px; color: var(--amber); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .kicker::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+    .hero .kicker { color: var(--hero-accent); text-shadow: var(--hero-accent-shadow); }
     h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; margin: 0; line-height: 1.04; }
     h1 { font-size: clamp(3.2rem, 7.3vw, 6.9rem); max-width: 880px; margin: 24px 0 28px; }
-    h1 .accent { color: var(--amber); }
+    .hero h1 .accent { color: var(--hero-accent); text-shadow: var(--hero-accent-shadow); }
     .hero-copy { color: var(--hero-muted); font-size: clamp(1.05rem, 1.6vw, 1.23rem); max-width: 680px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .button { padding: 14px 21px; border: 1px solid rgba(255,255,255,.22); }
-    .button.primary { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 14px 32px rgba(255,114,31,.25); }
-    .hero-note { border-left: 1px solid rgba(255,255,255,.22); padding-left: 28px; color: #a6a3aa; }
-    .hero-note strong { display: block; font: 700 1.25rem/1.3 Manrope, sans-serif; color: #fff; margin-bottom: 12px; }
+    .button { padding: 14px 21px; border: 1px solid var(--hero-border); }
+    .button.primary { background: var(--hero-primary); border-color: var(--hero-primary); color: var(--hero-primary-ink); box-shadow: 0 14px 32px var(--hero-primary-shadow); }
+    .hero-note { border-left: 1px solid var(--hero-border); padding-left: 28px; color: var(--hero-muted); }
+    .hero-note strong { display: block; font: 700 1.25rem/1.3 Manrope, sans-serif; color: var(--hero-ink); margin-bottom: 12px; }
     .hero-note p { margin: 0 0 28px; }
-    .availability { display: inline-flex; align-items: center; gap: 9px; font-size: .85rem; color: #e9e7e9; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; font-size: .85rem; color: var(--hero-ink); }
     .availability i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 6px rgba(215,239,69,.09); }
     .proof { margin-top: -34px; position: relative; z-index: 2; }
     .proof-grid { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; }
@@ -189,7 +215,7 @@
       .hero { min-height: auto; }
       .hero-grid, .section-head, .about-grid, .contact-card { grid-template-columns: 1fr; }
       .hero-grid { padding: 76px 0 92px; }
-      .hero-note { border-left: 0; border-top: 1px solid rgba(255,255,255,.2); padding: 26px 0 0; }
+      .hero-note { border-left: 0; border-top: 1px solid var(--hero-border); padding: 26px 0 0; }
       .proof-grid { grid-template-columns: 1fr 1fr; }
       .metric:nth-child(2) { border-right: 0; }
       .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -203,9 +229,23 @@
     @media (max-width: 600px) {
       .wrap { width: min(100% - 26px, 1180px); }
       .nav { top: 14px; }
-      .nav-inner { width: calc(100% - 100px); height: 54px; margin-left: 13px; margin-right: auto; }
+      .nav-inner { width: calc(100% - 26px); height: 56px; margin-inline: auto; padding-right: 126px; }
       .nav-inner.collapsed { width: 54px; height: 54px; padding: 6px; margin-inline: auto; }
-      .theme-toggle { top: 15px; right: 13px; width: 50px; height: 50px; }
+      .nav-links { display: none; }
+      .theme-toggle, .menu-toggle { top: 17px; width: 48px; height: 48px; box-shadow: none; }
+      .theme-toggle { right: 68px; }
+      .menu-toggle { position: fixed; right: 15px; z-index: 36; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid var(--line); border-radius: 50%; background: var(--nav-surface); color: var(--nav-ink); cursor: pointer; backdrop-filter: blur(18px); transition: transform .2s ease, background-color .35s ease, color .35s ease; }
+      .menu-toggle:hover { transform: translateY(-2px); }
+      .menu-toggle span { display: block; width: 20px; height: 2px; border-radius: 999px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .mobile-menu { position: fixed; top: 82px; right: 13px; z-index: 34; width: min(330px, calc(100% - 26px)); padding: 10px; display: grid; gap: 4px; background: var(--nav-surface); color: var(--nav-ink); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); backdrop-filter: blur(20px) saturate(145%); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-10px) scale(.98); transform-origin: top right; transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s, background-color .35s ease, color .35s ease; }
+      .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+      .mobile-menu a { padding: 13px 15px; border-radius: 12px; font-weight: 700; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+      .mobile-menu a:hover, .mobile-menu a:focus-visible { background: var(--paper-2); color: var(--orange); outline: none; }
+      .mobile-menu .mobile-menu-cta { margin-top: 4px; display: flex; justify-content: space-between; align-items: center; background: var(--nav-cta-bg); color: var(--nav-cta-ink); }
+      .mobile-menu .mobile-menu-cta:hover, .mobile-menu .mobile-menu-cta:focus-visible { background: var(--nav-cta-bg); color: var(--nav-cta-ink); transform: translateY(-1px); }
       .brand { flex-basis: 154px; width: 154px; }
       .brand-wordmark { width: 150px; }
       .nav-inner { gap: 10px; }
@@ -225,11 +265,11 @@
       .brand { flex-basis: 42px; width: 42px; }
       .brand-wordmark { display: none !important; }
       .brand-icon { opacity: 1; transform: scale(1); }
-      .nav-cta { padding-inline: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
+      .mobile-menu, .menu-toggle span { transition: none; }
     }
   </style>
 </head>
@@ -253,6 +293,15 @@
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.6 8.6 0 1 0 20.2 15.5Z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
   </button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#expertise">Expertise</a>
+    <a href="#work">Case studies</a>
+    <a href="#about">About</a>
+    <a class="mobile-menu-cta" href="mailto:hello@tidobytes.com"><span>Say hello</span><span aria-hidden="true">↗</span></a>
+  </nav>
 
   <main id="top">
     <section class="hero">
@@ -396,7 +445,7 @@
       const isDark = theme === 'dark';
       themeToggle.setAttribute('aria-pressed', String(isDark));
       themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#f5f3ee');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#c94f12');
     }
     setTheme(savedTheme || preferredTheme);
     themeToggle.addEventListener('click', () => {
@@ -409,6 +458,27 @@
     function updateNavigation() { navShell.classList.toggle('collapsed', window.scrollY > 88); }
     updateNavigation();
     window.addEventListener('scroll', updateNavigation, { passive: true });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function setMenu(open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+      mobileMenu.classList.toggle('open', open);
+    }
+    menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', event => {
+      if (menuToggle.getAttribute('aria-expanded') === 'true' && !mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 601px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
     document.getElementById('year').textContent = new Date().getFullYear();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
