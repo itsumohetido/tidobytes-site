@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d85b1a">
-  <title>Tidobytes | BI Developer & Data Product Builder</title>
-  <meta name="description" content="Tidobytes builds business intelligence systems, dashboards, data platforms, and workflow automations that turn complex operations into clear decisions.">
-  <meta property="og:title" content="Tidobytes | BI Developer & Data Product Builder">
-  <meta property="og:description" content="Business intelligence, data products, reporting automation, and privacy-safe case studies by the builder behind Tidobytes.">
+  <title>Tidobytes | Data Made Useful</title>
+  <meta name="description" content="Tidobytes turns scattered spreadsheets and manual reporting into clear dashboards, faster analysis, and better business decisions.">
+  <meta property="og:title" content="Tidobytes | Data Made Useful">
+  <meta property="og:description" content="Clear dashboards and reporting systems for teams tired of scattered spreadsheets, repetitive work, and slow analysis.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og.png">
-  <meta property="og:image:alt" content="Tidobytes — BI Developer & Data Product Builder">
+  <meta property="og:image:alt" content="Tidobytes — Data Made Useful">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tidobytes | BI Developer & Data Product Builder">
-  <meta name="twitter:description" content="We turn operational noise into decision systems.">
+  <meta name="twitter:title" content="Tidobytes | Data Made Useful">
+  <meta name="twitter:description" content="We turn messy data into clear answers.">
   <meta name="twitter:image" content="assets/og.png">
   <link rel="icon" href="assets/tidobytes-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     try {
-      const initialTheme = localStorage.getItem('tidobytes-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const initialTheme = localStorage.getItem('tidobytes-theme') || 'light';
       document.documentElement.dataset.theme = initialTheme;
     } catch (_) {}
   </script>
@@ -48,6 +48,10 @@
       --nav-cta-ink: #fff;
       --nav-surface: rgba(255,255,255,.94);
       --nav-ink: #111116;
+      --dark-panel: #111116;
+      --dark-panel-soft: #24242b;
+      --dark-panel-ink: #fff;
+      --dark-panel-muted: #aaa7ae;
       --grain: rgba(17,17,22,.28);
       --orange: #c94f12;
       --amber: #ffb340;
@@ -56,17 +60,22 @@
       --line: rgba(17,17,22,.14);
       --radius: 22px;
       --shadow: 0 24px 64px rgba(17,17,22,.12);
+      --footer-bg: #d85b1a;
+      --footer-ink: #111116;
+      --footer-accent: #fff;
+      --footer-muted: rgba(17,17,22,.68);
+      --footer-line: rgba(17,17,22,.25);
       color-scheme: light;
     }
     [data-theme="dark"] {
       --ink: #f5f3ee;
-      --paper: #0c0c10;
-      --paper-2: #141419;
-      --surface: #1a1a20;
-      --surface-soft: rgba(29,29,35,.82);
-      --hero: #08080b;
-      --hero-ink: #fff;
-      --hero-muted: #bbb8c2;
+      --paper: #1b1c25;
+      --paper-2: #23242f;
+      --surface: #2b2c38;
+      --surface-soft: rgba(43,44,56,.84);
+      --hero: #171821;
+      --hero-ink: #f8f6f1;
+      --hero-muted: #c7c4cd;
       --hero-accent: #ffb340;
       --hero-accent-shadow: none;
       --hero-border: rgba(255,255,255,.22);
@@ -78,13 +87,22 @@
       --hero-primary-shadow: rgba(255,114,31,.25);
       --nav-cta-bg: #ffb340;
       --nav-cta-ink: #111116;
-      --nav-surface: rgba(26,26,32,.94);
+      --nav-surface: rgba(43,44,56,.94);
       --nav-ink: #f5f3ee;
+      --dark-panel: #252631;
+      --dark-panel-soft: #30313d;
+      --dark-panel-ink: #f8f6f1;
+      --dark-panel-muted: #c1bec8;
       --orange: #ff721f;
       --grain: rgba(255,255,255,.22);
       --muted: #aaa7b2;
       --line: rgba(255,255,255,.14);
-      --shadow: 0 24px 70px rgba(0,0,0,.4);
+      --shadow: 0 24px 70px rgba(7,8,14,.32);
+      --footer-bg: #171821;
+      --footer-ink: #f8f6f1;
+      --footer-accent: #ffb340;
+      --footer-muted: rgba(248,246,241,.66);
+      --footer-line: rgba(255,255,255,.17);
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
@@ -145,6 +163,20 @@
     .metric:last-child { border: 0; }
     .metric strong { display: block; font: 800 clamp(1.6rem, 3vw, 2.35rem)/1 Manrope, sans-serif; color: var(--orange); }
     .metric span { display: block; margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .trusted { padding: 30px 0 22px; overflow: hidden; background: #f5f3ee; color: #111116; }
+    .trusted-heading { padding-bottom: 15px; border-bottom: 1px solid rgba(17,17,22,.14); }
+    .trusted-label { margin: 0; color: #68666f; font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-align: center; text-transform: uppercase; white-space: nowrap; }
+    .trusted-window { width: 100%; height: 66px; overflow: hidden; padding: 4px 0; background: #f5f3ee; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .trusted-track { width: max-content; height: 100%; display: flex; align-items: center; animation: trusted-scroll 28s linear infinite; }
+    .trusted-set { height: 100%; display: flex; align-items: center; gap: 80px; padding-right: 80px; }
+    .trusted-window:hover .trusted-track { animation-play-state: paused; }
+    .trust-mark { height: 58px; min-width: 220px; display: grid; place-items: center; padding: 7px 16px; background: #f5f3ee; opacity: 1; transition: transform .2s ease; }
+    .trust-mark:hover { transform: translateY(-2px); }
+    .trust-mark img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .trust-mark.miva-mark img { max-width: 150px; max-height: 40px; }
+    .trust-mark.qa-mark { background: #f5f3ee; }
+    .trust-mark.qa-mark img { max-width: 94px; max-height: 44px; transform: none; }
+    @keyframes trusted-scroll { to { transform: translateX(-50%); } }
     section { padding: clamp(78px, 10vw, 132px) 0; }
     .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: end; margin-bottom: 50px; }
     h2 { font-size: clamp(2.25rem, 4.8vw, 4.3rem); }
@@ -158,7 +190,7 @@
     .work { background: var(--paper-2); }
     .cases { display: grid; gap: 22px; }
     .case { display: grid; grid-template-columns: .82fr 1.18fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .case-visual { min-height: 330px; background: #111116; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; position: relative; overflow: hidden; }
+    .case-visual { min-height: 330px; background: var(--dark-panel); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; color: var(--dark-panel-ink); position: relative; overflow: hidden; }
     .case-visual.orange { background: linear-gradient(145deg, #ff721f, #ffad38); color: #111116; }
     .case-visual.green { background: linear-gradient(145deg, #172d28, #295c4d); }
     .case-visual::after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid currentColor; opacity: .13; border-radius: 50%; right: -58px; bottom: -80px; box-shadow: 0 0 0 45px rgba(255,255,255,.04); }
@@ -174,46 +206,39 @@
     .privacy { display: flex; gap: 15px; align-items: flex-start; margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--surface-soft); color: var(--muted); font-size: .86rem; }
     .privacy b { color: var(--ink); }
     .privacy-mark { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: #111116; color: var(--lime); display: grid; place-items: center; font-weight: 800; }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(45px, 9vw, 120px); align-items: start; }
-    .about-card { background: #111116; color: #fff; border-radius: var(--radius); overflow: hidden; position: sticky; top: 108px; }
-    .founder-portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #24242b, #111116); }
-    .founder-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
-    .founder-photo-fallback { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 65% 22%, rgba(255,179,64,.32), transparent 30%), linear-gradient(145deg, #24242b, #111116); }
-    .founder-photo-fallback[hidden] { display: none; }
-    .founder-photo-fallback span { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 30px; background: linear-gradient(135deg, var(--orange), var(--amber)); color: #111116; font: 800 2rem Manrope, sans-serif; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
-    .founder-card-copy { padding: clamp(30px, 5vw, 50px); }
-    .founder-card-copy .kicker { color: var(--amber); }
-    .about-card h2 { margin: 14px 0 7px; font-size: clamp(2rem, 4vw, 3.25rem); }
-    .founder-role { margin: 0 0 22px; color: #fff; font-weight: 700; }
-    .about-card .founder-note { margin: 0; color: #aaa7ae; }
-    .founder-actions { margin-top: 26px; }
-    .founder-link { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: #0a66c2; color: #fff; font-weight: 700; font-size: .9rem; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
-    .founder-link:hover { transform: translateY(-2px); background: #084f96; box-shadow: 0 12px 28px rgba(10,102,194,.28); }
-    .founder-link:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
-    .founder-link-mark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px; background: #fff; color: #0a66c2; font: 800 .82rem/1 Manrope, sans-serif; }
-    .about-copy h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); margin-bottom: 26px; }
-    .about-copy > p { color: var(--muted); font-size: 1.03rem; }
-    .timeline { margin-top: 36px; }
-    .timeline-item { display: grid; grid-template-columns: 118px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
-    .timeline-item time { color: var(--orange); font-weight: 700; font-size: .82rem; }
-    .timeline-item strong { display: block; margin-bottom: 5px; }
-    .timeline-item span { color: var(--muted); font-size: .92rem; }
     .contact { padding-top: 0; }
     .contact-card { border-radius: 28px; background: var(--orange); color: #111116; padding: clamp(42px, 8vw, 88px); display: grid; grid-template-columns: 1.3fr .7fr; gap: 45px; align-items: end; }
     .contact-card h2 { max-width: 740px; }
     .contact-card p { font-size: 1.04rem; max-width: 600px; }
     .contact-actions { display: grid; gap: 11px; }
     .contact-actions .button { background: #111116; color: #fff; border-color: #111116; }
-    .contact-actions .button.secondary { background: transparent; color: #111116; border-color: rgba(17,17,22,.4); }
-    footer { padding: 30px 0 45px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .85rem; }
+    .contact-actions .button.linkedin-button { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+    .contact-actions .button.linkedin-button:hover { background: #084f96; border-color: #084f96; box-shadow: 0 12px 28px rgba(10,102,194,.28); }
+    .linkedin-button-mark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px; background: #fff; color: #0a66c2; font: 800 .82rem/1 Manrope, sans-serif; }
+    .brand-footer { padding: 0; overflow: hidden; background: var(--footer-bg); color: var(--footer-ink); border-radius: 34px 34px 0 0; transition: background-color .45s ease, color .45s ease; }
+    .footer-top { padding: clamp(46px, 7vw, 82px) 0 34px; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(42px, 9vw, 120px); align-items: end; }
+    .footer-brand { max-width: 560px; }
+    .footer-lockup { display: inline-flex; align-items: center; gap: 13px; margin-bottom: 24px; font: 800 1.05rem Manrope, sans-serif; }
+    .footer-lockup img { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; box-shadow: 0 12px 28px rgba(17,17,22,.18); }
+    .footer-brand h2 { max-width: 650px; font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
+    .footer-brand h2 span { color: var(--footer-accent); }
+    .footer-brand p { max-width: 520px; margin: 22px 0 0; color: var(--footer-muted); font-size: 1rem; }
+    .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .footer-links-group { display: grid; align-content: start; gap: 11px; }
+    .footer-links-group strong { margin-bottom: 5px; color: var(--footer-muted); font: 700 .7rem Manrope, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links-group a { width: fit-content; font-weight: 700; border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease, transform .2s ease; }
+    .footer-links-group a:hover { color: var(--footer-accent); border-color: currentColor; transform: translateX(3px); }
+    .footer-meta { padding: 22px 0 0; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--footer-line); color: var(--footer-muted); font-size: .82rem; }
+    .footer-signature { width: 100%; margin-top: clamp(36px, 6vw, 70px); overflow: hidden; }
+    .footer-signature-word { width: max-content; margin-left: 50%; display: block; white-space: nowrap; transform: translate(-50%, .09em); color: var(--footer-ink); font: 800 clamp(7.2rem, 19vw, 18rem)/.72 Manrope, sans-serif; letter-spacing: -.09em; user-select: none; }
+    .footer-signature-word .bytes { color: var(--footer-accent); }
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     @media (max-width: 900px) {
       .nav-inner { width: min(460px, calc(100% - 94px)); }
       .nav-links a:not(.nav-cta) { display: none; }
       .hero { min-height: auto; }
-      .hero-grid, .section-head, .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero-grid, .section-head, .contact-card { grid-template-columns: 1fr; }
       .hero-grid { padding: 76px 0 92px; }
       .hero-note { border-left: 0; border-top: 1px solid var(--hero-border); padding: 26px 0 0; }
       .proof-grid { grid-template-columns: 1fr 1fr; }
@@ -224,7 +249,6 @@
       .capability:nth-child(odd) { border-right: 1px solid var(--line); margin-right: 24px; }
       .case { grid-template-columns: 1fr; }
       .case-visual { min-height: 250px; }
-      .about-card { position: static; }
     }
     @media (max-width: 600px) {
       .wrap { width: min(100% - 26px, 1180px); }
@@ -256,9 +280,18 @@
       .capabilities { grid-template-columns: 1fr; }
       .capability:nth-child(odd) { border-right: 0; margin-right: 0; }
       .case-detail { grid-template-columns: 1fr; }
-      .timeline-item { grid-template-columns: 1fr; gap: 7px; }
-      .footer-inner { flex-direction: column; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-links { max-width: 520px; }
       .contact-card { padding-inline: 26px; }
+      .trusted { padding: 28px 0 24px; }
+      .trusted-set { gap: 48px; padding-right: 48px; }
+      .trust-mark { min-width: 180px; }
+      .brand-footer { border-radius: 24px 24px 0 0; }
+      .footer-top { padding-top: 44px; }
+      .footer-links { grid-template-columns: 1fr; gap: 30px; }
+      .footer-meta { flex-direction: column; gap: 8px; }
+      .footer-signature { margin-top: 42px; }
+      .footer-signature-word { font-size: clamp(6.4rem, 24vw, 9rem); }
     }
     @media (max-width: 360px) {
       .nav-inner { gap: 8px; }
@@ -270,6 +303,7 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .mobile-menu, .menu-toggle span { transition: none; }
+      .trusted-track { animation: none; }
     }
   </style>
 </head>
@@ -284,7 +318,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#expertise">Expertise</a>
         <a href="#work">Case studies</a>
-        <a href="#about">About</a>
+        <a href="founder/">Founder</a>
         <a class="nav-cta" href="mailto:hello@tidobytes.com">Say hello ↗</a>
       </nav>
     </div>
@@ -299,7 +333,7 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="#expertise">Expertise</a>
     <a href="#work">Case studies</a>
-    <a href="#about">About</a>
+    <a href="founder/">Founder</a>
     <a class="mobile-menu-cta" href="mailto:hello@tidobytes.com"><span>Say hello</span><span aria-hidden="true">↗</span></a>
   </nav>
 
@@ -307,18 +341,18 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="kicker">Tidobytes · BI Developer & Data Product Builder</div>
-          <h1>We turn operational noise into <span class="accent">decision systems.</span></h1>
-          <p class="hero-copy">We design and build business intelligence products, reporting workflows, and custom data platforms that help teams see clearly, move faster, and work with confidence.</p>
+          <div class="kicker">Tidobytes · Data made useful</div>
+          <h1>We turn messy data into <span class="accent">clear answers.</span></h1>
+          <p class="hero-copy">If your team is juggling multiple spreadsheets, repeating reports by hand, or waiting too long to understand what is happening, Tidobytes can help. We bring the data together and build clear, beautiful dashboards and reporting systems that save time and make decisions easier.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">See selected work ↓</a>
+            <a class="button primary" href="#expertise">See how we help ↓</a>
             <a class="button" href="mailto:hello@tidobytes.com">hello@tidobytes.com ↗</a>
           </div>
         </div>
         <aside class="hero-note">
-          <strong>Business context first. Technology in service of the decision.</strong>
-          <p>From messy spreadsheets to role-based operational tools, we build the layer between raw information and action.</p>
-          <span class="availability"><i></i> Open to high-impact BI and data product opportunities</span>
+          <strong>Less spreadsheet chasing. More confidence in the numbers.</strong>
+          <p>We simplify disconnected reporting, recurring manual analysis, and hard-to-follow performance data into one clear way of working.</p>
+          <span class="availability"><i></i> Available for dashboard, reporting, and data transformation projects</span>
         </aside>
       </div>
     </section>
@@ -327,10 +361,38 @@
       <div class="proof-grid reveal">
         <div class="metric"><strong>10+</strong><span>custom solutions delivered</span></div>
         <div class="metric"><strong>1M+</strong><span>records handled across platforms</span></div>
-        <div class="metric"><strong>5</strong><span>cities supported in one operation</span></div>
+        <div class="metric"><strong>100+</strong><span>cities supported across operations</span></div>
         <div class="metric"><strong>End-to-end</strong><span>discovery, logic, interface, and delivery</span></div>
       </div>
     </div>
+
+    <section class="trusted" aria-labelledby="trusted-title">
+      <div class="wrap trusted-heading reveal"><p class="trusted-label" id="trusted-title">Trusted by teams at</p></div>
+      <div class="trusted-window">
+        <div class="trusted-track">
+          <div class="trusted-set">
+            <div class="trust-mark miva-mark"><img src="assets/miva-open-university-logo.png" alt="Miva Open University" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark"><img src="assets/qa-connect-africa-logo.png" alt="QA Connect Africa" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark" aria-hidden="true"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark" aria-hidden="true"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark" aria-hidden="true"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark" aria-hidden="true"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark" aria-hidden="true"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark" aria-hidden="true"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="trusted-set" aria-hidden="true">
+            <div class="trust-mark miva-mark"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="trust-mark miva-mark"><img src="assets/miva-open-university-logo.png" alt="" width="1867" height="493" loading="lazy" decoding="async"></div>
+            <div class="trust-mark qa-mark"><img src="assets/qa-connect-africa-logo.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="expertise">
       <div class="wrap">
@@ -361,7 +423,7 @@
             <div class="case-body">
               <h3>Multi-location clearance operations console</h3>
               <p>A fragmented, time-sensitive clearance process needed one reliable operational view. We built a role-based console to track collection, returns, exceptions, and completion status across multiple locations.</p>
-              <div class="case-detail"><div><strong>My approach</strong><span>Process mapping, spreadsheet-backed data model, access controls, real-time filtering, status automation.</span></div><div><strong>Business value</strong><span>A shared source of truth, faster exception handling, and clearer coordination across locations.</span></div></div>
+              <div class="case-detail"><div><strong>Our approach</strong><span>Process mapping, spreadsheet-backed data model, access controls, real-time filtering, status automation.</span></div><div><strong>Business value</strong><span>A shared source of truth, faster exception handling, and clearer coordination across locations.</span></div></div>
               <div class="privacy"><span class="privacy-mark">✓</span><span><b>Privacy-safe presentation:</b> organization name, personal records, exact operational fields, screenshots, and access details are intentionally withheld.</span></div>
             </div>
           </article>
@@ -389,49 +451,30 @@
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap about-grid">
-        <aside class="about-card reveal">
-          <figure class="founder-portrait">
-            <img src="assets/umoh-etido.jpg" alt="Portrait of Umoh Etido, founder of Tidobytes" width="958" height="958" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
-            <div class="founder-photo-fallback" hidden aria-hidden="true"><span>UE</span></div>
-          </figure>
-          <div class="founder-card-copy">
-            <div class="kicker">Founder</div>
-            <h2>Umoh Etido.</h2>
-            <p class="founder-role">BI Developer · Data Product Builder</p>
-            <p class="founder-note">I build decision systems that remain useful long after the presentation ends, creating tools people can trust, understand, and rely on every day.</p>
-            <div class="founder-actions">
-              <a class="founder-link" href="https://www.linkedin.com/in/umohetido/" target="_blank" rel="noopener noreferrer"><span class="founder-link-mark" aria-hidden="true">in</span>Connect on LinkedIn ↗</a>
-            </div>
-          </div>
-        </aside>
-        <div class="about-copy reveal">
-          <div class="kicker">About the founder</div>
-          <h3>A multidisciplinary route into better business intelligence.</h3>
-          <p>Umoh Etido is the founder of Tidobytes and a Business Intelligence developer specialising in data pipelines, enterprise dashboards, reporting automation, and purpose-built data products. He brings together technical execution, commercial awareness, and a close understanding of how people actually use information at work.</p>
-          <p>His path through economics, customer experience, quality assurance, growth marketing, and business intelligence shaped the Tidobytes method: begin with the operational problem, define the decision that matters, structure the information around it, and build an interface that makes the answer clear and usable.</p>
-          <p>That range is central to the company. Tidobytes does not treat BI as chart production; it treats BI as the design of better decisions.</p>
-          <div class="timeline">
-            <div class="timeline-item"><time>Foundation</time><div><strong>BSc Economics · Second Class Upper Honours</strong><span>Training in analytical reasoning, incentives, markets, and evidence-based interpretation.</span></div></div>
-            <div class="timeline-item"><time>People</time><div><strong>Customer experience and quality</strong><span>Frontline service, multi-channel support, and detailed quality audits shaped a user-first approach.</span></div></div>
-            <div class="timeline-item"><time>Growth</time><div><strong>Integrated marketing and lifecycle work</strong><span>Campaigns, events, referrals, and engagement programmes built commercial and stakeholder context.</span></div></div>
-            <div class="timeline-item"><time>Build</time><div><strong>BI development and data products</strong><span>Custom dashboards, operational tools, reporting systems, and automation through Tidobytes.</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="contact" id="contact">
       <div class="wrap contact-card reveal">
-        <div><div class="kicker" style="color:#111116">Let’s talk</div><h2>Have a data problem worth solving?</h2><p>If you are hiring for BI, building an internal data product, or trying to turn an operational process into something clearer, we would like to hear about it.</p></div>
-        <div class="contact-actions"><a class="button" href="mailto:hello@tidobytes.com?subject=Let%27s%20build%20something">Email Tidobytes ↗</a><a class="button secondary" href="https://www.linkedin.com/company/tidobytes/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div>
+        <div><div class="kicker" style="color:#111116">Let’s talk</div><h2>Ready to spend less time fixing spreadsheets?</h2><p>Tell us where reporting slows your team down. Tidobytes can help bring the data together, automate the repetitive work, and build a clearer view of what matters.</p></div>
+        <div class="contact-actions"><a class="button" href="mailto:hello@tidobytes.com?subject=Let%27s%20build%20something">Email Tidobytes ↗</a><a class="button linkedin-button" href="https://www.linkedin.com/company/tidobytes/" target="_blank" rel="noopener noreferrer"><span class="linkedin-button-mark" aria-hidden="true">in</span><span>Connect on LinkedIn ↗</span></a></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner"><span>© <span id="year"></span> Tidobytes</span><span>Built with intention. Shared with discretion.</span></div>
+  <footer class="brand-footer">
+    <div class="wrap footer-top reveal">
+      <div class="footer-brand">
+        <a class="footer-lockup" href="#top" aria-label="Tidobytes, back to top"><img src="assets/tidobytes-icon.png" alt="" width="42" height="42" aria-hidden="true"><span>Tidobytes</span></a>
+        <h2>Clearer data. <span>Better work.</span></h2>
+        <p>Bring the spreadsheets, reporting bottlenecks, and unanswered questions. We will help you turn them into something your team can see, trust, and use.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <div class="footer-links-group"><strong>Explore</strong><a href="#expertise">What we build</a><a href="#work">Selected work</a><a href="founder/">Founder</a></div>
+        <div class="footer-links-group"><strong>Connect</strong><a href="mailto:hello@tidobytes.com">hello@tidobytes.com ↗</a><a href="https://www.linkedin.com/company/tidobytes/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
+      </nav>
+    </div>
+    <div class="wrap footer-meta"><span>© <span id="year"></span> Tidobytes</span><span>Built with intention. Shared with discretion.</span></div>
+    <div class="footer-signature reveal" aria-label="Tidobytes">
+      <span class="footer-signature-word" aria-hidden="true"><span>Tido</span><span class="bytes">bytes</span></span>
+    </div>
   </footer>
 
   <script>
@@ -439,15 +482,14 @@
     const themeToggle = document.getElementById('themeToggle');
     let savedTheme = null;
     try { savedTheme = localStorage.getItem('tidobytes-theme'); } catch (_) {}
-    const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     function setTheme(theme) {
       root.dataset.theme = theme;
       const isDark = theme === 'dark';
       themeToggle.setAttribute('aria-pressed', String(isDark));
       themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#08080b' : '#d85b1a');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#171821' : '#d85b1a');
     }
-    setTheme(savedTheme || preferredTheme);
+    setTheme(savedTheme || 'light');
     themeToggle.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       setTheme(next);
