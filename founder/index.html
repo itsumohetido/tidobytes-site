@@ -134,7 +134,8 @@
     .footer-links-group a:hover { color:var(--footer-accent); }
     .footer-meta { padding:22px 0 0; display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--footer-line); color:var(--footer-muted); font-size:.82rem; }
     .footer-signature { width:100%; margin-top:clamp(36px,6vw,70px); overflow:hidden; }
-    .footer-signature-word { width:max-content; margin-left:50%; display:block; white-space:nowrap; transform:translate(-50%,.09em); font:800 clamp(7.2rem,19vw,18rem)/.72 Manrope,sans-serif; letter-spacing:-.09em; user-select:none; }
+    .footer-signature-word { width:max-content; margin-left:50%; display:block; white-space:nowrap; transform:translate(-50%,.09em); font:800 clamp(7.2rem,19vw,18rem)/.72 Manrope,sans-serif; letter-spacing:-.075em; user-select:none; }
+    .footer-signature-word .signature-i { display:inline-block; margin-left:.018em; }
     .footer-signature-word .bytes { color:var(--footer-accent); }
     .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
     .reveal.visible { opacity:1; transform:none; }
@@ -284,7 +285,7 @@
       <nav class="footer-links" aria-label="Footer navigation"><div class="footer-links-group"><strong>Explore</strong><a href="../#expertise">What we build</a><a href="../#work">Selected work</a><a href="./">Founder</a></div><div class="footer-links-group"><strong>Connect</strong><a href="mailto:hello@tidobytes.com">hello@tidobytes.com ↗</a><a href="https://www.linkedin.com/company/tidobytes/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></nav>
     </div>
     <div class="wrap footer-meta"><span>© <span id="year"></span> Tidobytes</span><span>Built with intention. Shared with discretion.</span></div>
-    <div class="footer-signature reveal" aria-label="Tidobytes"><span class="footer-signature-word" aria-hidden="true"><span>Tido</span><span class="bytes">bytes</span></span></div>
+    <div class="footer-signature reveal" aria-label="Tidobytes"><span class="footer-signature-word" aria-hidden="true"><span>T<span class="signature-i">i</span>do</span><span class="bytes">bytes</span></span></div>
   </footer>
 
   <script>
